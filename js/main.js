@@ -31,14 +31,14 @@
   if (grid) {
     grid.innerHTML = templates.map(function (t) {
       return (
-        '<article class="tpl-card reveal">' +
+        '<a class="tpl-card reveal" href="' + REF_SITE + t.slug + '.html" target="_blank" rel="noopener">' +
           '<img src="img/covers/' + t.id + '/capa.webp" alt="Modelo de site para ' + t.name + '" loading="lazy" width="900" height="1200">' +
           '<div class="tpl-body">' +
             '<h3>' + t.name + '</h3>' +
             '<p>' + t.desc + '</p>' +
-            '<a href="' + REF_SITE + t.slug + '.html" target="_blank" rel="noopener">Visualizar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>' +
+            '<span class="tpl-btn">Visualizar</span>' +
           '</div>' +
-        '</article>'
+        '</a>'
       );
     }).join("");
   }
@@ -101,10 +101,16 @@
     reveals.forEach(function (r) { r.classList.add("in"); });
   }
 
-  /* ---------- WhatsApp flutuante: abre opção de número ---------- */
+  /* ---------- Contatos flutuante: abre opções e personaliza mensagens do WhatsApp ---------- */
   var fab = document.getElementById("waFab");
   var waMain = document.getElementById("waMain");
   if (fab && waMain) {
+    fab.querySelectorAll("[data-wa-opt]").forEach(function (opt) {
+      var num = opt.getAttribute("data-wa-opt");
+      var person = opt.getAttribute("data-wa-name") || "";
+      var greeting = person ? "Olá " + person + ", quero um orçamento" : "Olá, quero um orçamento";
+      opt.href = waLink(num, greeting);
+    });
     waMain.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = fab.classList.toggle("open");
@@ -117,7 +123,10 @@
       }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") fab.classList.remove("open");
+      if (e.key === "Escape") {
+        fab.classList.remove("open");
+        waMain.setAttribute("aria-expanded", "false");
+      }
     });
   }
 
