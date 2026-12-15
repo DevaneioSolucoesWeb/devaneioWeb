@@ -1137,3 +1137,65 @@ body.fab-open .backdrop { z-index: 150; }
   .price-card:hover,
   .service-box:hover { transform: none; }
 }
+
+/* ===================== MENU MOBILE (separado do header) ===================== */
+.mobile-menu { display: none; }
+
+@media (max-width: 980px) {
+  /* menu de desktop some; o mobile assume */
+  .site-header .nav { display: none; }
+
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    width: min(82vw, 320px);
+    height: calc(100dvh - var(--header-h));
+    padding: 16px 20px 28px;
+    background: rgba(5, 4, 26, 0.98);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 120; /* acima do blur (98) e do header (100) */
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
+  }
+  .mobile-menu.open {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 14px 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-menu a:hover,
+  .mobile-menu a.active { color: #fff; background: rgba(0, 212, 255, 0.08); }
+}
+
+/* ===================== MENU MOBILE ACIMA DE TUDO ===================== */
+/* Contêineres flutuantes não capturam toque: só os botões em si */
+.wa-fab, .a11y { pointer-events: none; }
+.wa-main, .a11y-toggle, .a11y-panel { pointer-events: auto; }
+
+/* Gaveta acima do flutuante e da acessibilidade; eles saem de cena enquanto o menu está aberto */
+@media (max-width: 980px) {
+  .mobile-menu { z-index: 250; }
+  body.menu-open .wa-fab,
+  body.menu-open .a11y { visibility: hidden; }
+}

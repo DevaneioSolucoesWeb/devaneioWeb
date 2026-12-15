@@ -54,7 +54,7 @@
 
   /* ---------- Estado compartilhado: menu, contatos flutuante e blur ---------- */
   var toggle = document.getElementById("menuToggle");
-  var nav = document.getElementById("mainNav");
+  var nav = document.getElementById("mobileMenu");
   var fab = document.getElementById("waFab");
   var waMain = document.getElementById("waMain");
   var backdrop = document.getElementById("backdrop");
@@ -122,7 +122,7 @@
 
   /* ---------- Destaque do link ativo ao rolar ---------- */
   var sections = document.querySelectorAll("main section[id]");
-  var navLinks = document.querySelectorAll(".nav a:not(.nav-cta)");
+  var navLinks = document.querySelectorAll(".nav a:not(.nav-cta), .mobile-menu a");
   if ("IntersectionObserver" in window && navLinks.length) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

@@ -22,6 +22,17 @@
   <!-- Fundo com blur (menu hambúrguer e contatos flutuante) -->
   <div class="backdrop" id="backdrop" aria-hidden="true"></div>
 
+  <!-- ============ MENU MOBILE (fora do header, só aparece no CSS mobile) ============ -->
+  <aside class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#inicio">Início</a>
+    <a href="#templates">Templates</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#planos">Planos</a>
+    <a href="#manutencao">Manutenção</a>
+    <a href="#pos-venda">Pós-Venda</a>
+    <a href="#contato">Orçamento</a>
+  </aside>
+
   <!-- Ícones SVG reutilizáveis -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -63,7 +74,7 @@
       <a href="#inicio" class="brand" aria-label="Devaneio Soluções Web, voltar ao início">
         <img src="img/logo-sm.png" alt="DEVaneio Soluções Web" width="900" height="194">
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav" id="mainNav" aria-label="Navegação principal">
