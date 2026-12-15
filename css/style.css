@@ -1063,3 +1063,77 @@ body.high-contrast .price-value { text-shadow: none; }
     bottom: 16px;
   }
 }
+
+/* ===================== BLUR DE FUNDO + TOQUE NO MOBILE ===================== */
+
+/* Evita o body virar "scroll container" no iOS (causa toques perdidos) */
+body { overflow-x: hidden; overflow-x: clip; }
+
+/* Trava a rolagem do fundo enquanto o menu/flutuante estão abertos */
+html.no-scroll, html.no-scroll body { overflow: hidden; }
+
+/* Camada com blur: clicar nela fecha tudo */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 98; /* abaixo do header (100), onde fica o menu hambúrguer */
+  background: rgba(5, 4, 26, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer; /* o iOS só dispara "click" em área vazia se tiver isso */
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+body.menu-open .backdrop,
+body.fab-open .backdrop {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* Contatos flutuante: o blur cobre inclusive o header */
+body.fab-open .backdrop { z-index: 150; }
+
+/* Botão de acessibilidade fica sob o blur */
+.a11y { z-index: 95; }
+
+/* Menu fechado fica realmente inacessível (sem toque/foco fantasma) */
+@media (max-width: 980px) {
+  .nav {
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
+  }
+  .nav.open {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+/* Toque rápido, sem atraso de duplo toque e sem flash cinza */
+.menu-toggle,
+.wa-main,
+.wa-options a,
+.a11y-toggle,
+.a11y-panel button,
+.nav a,
+.btn,
+.tpl-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Telas de toque: :hover "gruda" no iOS e o 1º toque vira só hover.
+   Aqui o hover não muda nada, então o toque clica de primeira. */
+@media (hover: none) {
+  .wa-main:hover { transform: none; background-position: 0 0; }
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .nav-cta:hover,
+  .social-icon-btn:hover { transform: none; }
+  .tpl-card:hover { transform: none; }
+  .tpl-card:hover img { transform: none; }
+  .tpl-card:hover::after { opacity: 0; }
+  .price-card:hover,
+  .service-box:hover { transform: none; }
+}

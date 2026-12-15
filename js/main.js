@@ -52,22 +52,73 @@
     }
   });
 
-  /* ---------- Menu mobile ---------- */
+  /* ---------- Estado compartilhado: menu, contatos flutuante e blur ---------- */
   var toggle = document.getElementById("menuToggle");
   var nav = document.getElementById("mainNav");
+  var fab = document.getElementById("waFab");
+  var waMain = document.getElementById("waMain");
+  var backdrop = document.getElementById("backdrop");
+  var a11y = document.getElementById("a11y");
+  var a11yToggle = document.getElementById("a11yToggle");
+
+  function syncOverlay() {
+    var navOpen = !!(nav && nav.classList.contains("open"));
+    var fabOpen = !!(fab && fab.classList.contains("open"));
+    document.body.classList.toggle("menu-open", navOpen);
+    document.body.classList.toggle("fab-open", fabOpen);
+    document.documentElement.classList.toggle("no-scroll", navOpen || fabOpen);
+  }
   function closeNav() {
     if (!nav) return;
     nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menu");
+    }
+    syncOverlay();
   }
+  function closeFab() {
+    if (!fab) return;
+    fab.classList.remove("open");
+    if (waMain) waMain.setAttribute("aria-expanded", "false");
+    syncOverlay();
+  }
+  function closeA11y() {
+    if (!a11y) return;
+    a11y.classList.remove("open");
+    if (a11yToggle) a11yToggle.setAttribute("aria-expanded", "false");
+  }
+  function closeAll() {
+    closeNav();
+    closeFab();
+    closeA11y();
+  }
+
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !nav.classList.contains("open");
+      closeFab();
+      closeA11y();
+      nav.classList.toggle("open", willOpen);
+      toggle.setAttribute("aria-expanded", String(willOpen));
+      toggle.setAttribute("aria-label", willOpen ? "Fechar menu" : "Abrir menu");
+      syncOverlay();
     });
     nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeNav); });
     window.addEventListener("resize", function () { if (window.innerWidth > 980) closeNav(); });
   }
+
+  /* Clicar/tocar fora (no blur ou em qualquer área vazia) fecha menu e flutuante */
+  if (backdrop) backdrop.addEventListener("click", closeAll);
+  document.addEventListener("click", function (e) {
+    if (nav && nav.classList.contains("open") && !nav.contains(e.target) && !(toggle && toggle.contains(e.target))) closeNav();
+    if (fab && fab.classList.contains("open") && !fab.contains(e.target)) closeFab();
+    if (a11y && a11y.classList.contains("open") && !a11y.contains(e.target)) closeA11y();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAll();
+  });
 
   /* ---------- Destaque do link ativo ao rolar ---------- */
   var sections = document.querySelectorAll("main section[id]");
@@ -102,8 +153,6 @@
   }
 
   /* ---------- Contatos flutuante: abre opções e personaliza mensagens do WhatsApp ---------- */
-  var fab = document.getElementById("waFab");
-  var waMain = document.getElementById("waMain");
   if (fab && waMain) {
     fab.querySelectorAll("[data-wa-opt]").forEach(function (opt) {
       var num = opt.getAttribute("data-wa-opt");
@@ -113,46 +162,46 @@
     });
     waMain.addEventListener("click", function (e) {
       e.stopPropagation();
-      var open = fab.classList.toggle("open");
-      waMain.setAttribute("aria-expanded", String(open));
+      var willOpen = !fab.classList.contains("open");
+      closeNav();
+      closeA11y();
+      fab.classList.toggle("open", willOpen);
+      waMain.setAttribute("aria-expanded", String(willOpen));
+      syncOverlay();
     });
-    document.addEventListener("click", function (e) {
-      if (!fab.contains(e.target)) {
-        fab.classList.remove("open");
-        waMain.setAttribute("aria-expanded", "false");
-      }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        fab.classList.remove("open");
-        waMain.setAttribute("aria-expanded", "false");
-      }
-    });
+    fab.querySelectorAll(".wa-options a").forEach(function (a) { a.addEventListener("click", closeFab); });
   }
 
   /* ---------- Acessibilidade: texto e alto contraste ---------- */
   var KEY_SCALE = "devaneio-text-scale";
   var KEY_CONTRAST = "devaneio-contrast";
-  var scale = parseFloat(localStorage.getItem(KEY_SCALE) || "100");
+  // localStorage pode falhar (modo privado, navegador embutido do Instagram etc.)
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (err) {} }
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch (err) { return fallback; }
+  }
+  var scale = parseFloat(load(KEY_SCALE, "100")) || 100;
   function applyScale() {
     document.documentElement.style.fontSize = scale + "%";
-    localStorage.setItem(KEY_SCALE, String(scale));
+    store(KEY_SCALE, String(scale));
   }
   function applyContrast(on) {
     document.body.classList.toggle("high-contrast", on);
-    localStorage.setItem(KEY_CONTRAST, on ? "1" : "0");
+    store(KEY_CONTRAST, on ? "1" : "0");
     var btn = document.querySelector('[data-a11y="contrast"]');
     if (btn) btn.setAttribute("aria-pressed", String(on));
   }
   applyScale();
-  applyContrast(localStorage.getItem(KEY_CONTRAST) === "1");
+  applyContrast(load(KEY_CONTRAST, "0") === "1");
 
-  var a11y = document.getElementById("a11y");
-  var a11yToggle = document.getElementById("a11yToggle");
   if (a11y && a11yToggle) {
-    a11yToggle.addEventListener("click", function () {
-      var open = a11y.classList.toggle("open");
-      a11yToggle.setAttribute("aria-expanded", String(open));
+    a11yToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !a11y.classList.contains("open");
+      closeNav();
+      closeFab();
+      a11y.classList.toggle("open", willOpen);
+      a11yToggle.setAttribute("aria-expanded", String(willOpen));
     });
     a11y.querySelectorAll("[data-a11y]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -166,12 +215,6 @@
         }
         applyScale();
       });
-    });
-    document.addEventListener("click", function (e) {
-      if (!a11y.contains(e.target)) {
-        a11y.classList.remove("open");
-        a11yToggle.setAttribute("aria-expanded", "false");
-      }
     });
   }
 
