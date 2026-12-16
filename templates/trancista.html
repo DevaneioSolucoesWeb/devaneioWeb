@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Trancista — Studio de Tranças & Beleza Afro</title>
+  <link rel="icon" type="image/png" href="../img/trancista/icon.png">
+  <meta name="description" content="Trancista — Especialista em tranças afro, box braids, nagô, knotless, twist, lace e cuidados capilares. Faça seu pré-agendamento online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #0b0a09;
+      --bg-secondary: #141210;
+      --bg-card: #1b1815;
+      --bg-card-hover: #24201c;
+      --gold: #d4a359;
+      --gold-light: #e8c384;
+      --gold-dark: #a67832;
+      --cream: #f5efe6;
+      --text-muted: #a89f94;
+      --border-subtle: rgba(212, 163, 89, 0.22);
+      --border-strong: rgba(212, 163, 89, 0.55);
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 163, 89, 0.07), transparent 35%),
+        radial-gradient(circle at 85% 40%, rgba(212, 163, 89, 0.05), transparent 40%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================
+       HEADER / NAVEGAÇÃO
+       ========================================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 10, 9, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0b0a09;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .btn-nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0b0a09 !important;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-nav-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    /* =========================================
+       DRAWER LATERAL DIREITA -> ESQUERDA (UX/UI)
+       ========================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 1090;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(82vw, 320px);
+      height: 100dvh;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.75);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1100;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .drawer-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+    }
+
+    .drawer-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--cream);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .drawer-close-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-links a {
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .drawer-links a:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+      transform: translateX(-3px);
+    }
+
+    .drawer-links a.drawer-cta {
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-color: var(--gold);
+      color: #0b0a09;
+      font-weight: 800;
+    }
+
+    .drawer-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       HERO SECTION
+       ========================================= */
+    .hero {
+      padding: 118px 0 72px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 163, 89, 0.12);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.03;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0b0a09;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 163, 89, 0.28);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--cream);
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(212, 163, 89, 0.12);
+      color: var(--gold-light);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 520px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.55rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-item span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-card);
+      aspect-ratio: 4 / 4.6;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 18px;
+      left: -18px;
+      background: rgba(20, 18, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      max-width: 250px;
+    }
+
+    .hero-floating-card small {
+      display: block;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-floating-card p {
+      font-size: 0.84rem;
+      color: var(--cream);
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       SEÇÕES PADRÃO
+       ========================================= */
+    section {
+      padding: 74px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       CATÁLOGO DE TRANÇAS
+       ========================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: #0b0a09;
+      border-color: var(--gold);
+    }
+
+    .catalogo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card-tranca {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-tranca:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .card-tranca-img {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .card-tranca-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.35s ease;
+    }
+
+    .card-tranca:hover .card-tranca-img img {
+      transform: scale(1.05);
+    }
+
+    .card-badge-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 10, 9, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-tranca-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-tranca-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      color: var(--cream);
+    }
+
+    .card-tranca-body p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .card-price-tag {
+      background: rgba(212, 163, 89, 0.1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-card-sec,
+    .btn-card-pri {
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+
+    .btn-card-sec {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--cream);
+    }
+
+    .btn-card-sec:hover {
+      background: rgba(212, 163, 89, 0.12);
+    }
+
+    .btn-card-pri {
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #0b0a09;
+    }
+
+    .btn-card-pri:hover {
+      background: var(--gold-light);
+    }
+
+    /* =========================================
+       SERVIÇOS & CUIDADOS
+       ========================================= */
+    .servicos-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card-servico {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+
+    .card-servico:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .card-servico img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .card-servico-content {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-servico-content h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .card-servico-content p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-servico-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+    }
+
+    .card-servico-footer span {
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .btn-link-agendar {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-link-agendar:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       FORMULÁRIO INTELIGENTE DE PRÉ-AGENDAMENTO
+       ========================================= */
+    .agendamento-wrapper {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .agendamento-info h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .agendamento-info h3 span {
+      color: var(--gold);
+    }
+
+    .agendamento-info p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--cream);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(212, 163, 89, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .info-box-aviso {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .form-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      text-overflow: ellipsis;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .field input[type="date"] {
+      color-scheme: dark;
+    }
+
+    .price-summary-box {
+      margin: 18px 0 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(212, 163, 89, 0.1);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price-summary-top span {
+      font-size: 0.88rem;
+      color: var(--cream);
+    }
+
+    .price-summary-top strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+    }
+
+    .price-summary-box small {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .btn-whatsapp-submit {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--whatsapp);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .btn-whatsapp-submit:hover {
+      background: var(--whatsapp-hover);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       SOBRE & DEPOIMENTOS
+       ========================================= */
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .sobre-foto {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      aspect-ratio: 4 / 4.4;
+    }
+
+    .sobre-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .sobre-texto h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .sobre-texto h3 span {
+      color: var(--gold);
+    }
+
+    .sobre-texto p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .diferenciais-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 48px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      list-style: none;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       MODAL (DIALOG) DETALHES DO MODELO
+       ========================================= */
+    dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background: var(--bg-card);
+      color: var(--cream);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: min(92vw, 760px);
+      height: fit-content;
+      max-height: 90dvh;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-layout {
+      display: flex;
+      height: auto;
+      max-height: 90dvh;
+    }
+
+    .modal-img {
+      width: 42%;
+      min-height: 260px;
+      object-fit: cover;
+      object-position: center 20%;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px 24px;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-top h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .btn-close-modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-close-modal:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-table {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-table h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .modal-table ul {
+      list-style: none;
+    }
+
+    .modal-table li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(212, 163, 89, 0.2);
+      font-size: 0.84rem;
+    }
+
+    .modal-table li:last-child {
+      border-bottom: none;
+    }
+
+    .modal-table strong {
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .modal-table small {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Botão Flutuante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 990;
+      background: var(--whatsapp);
+      color: #052e16;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       RESPONSIVO (TABLET & MOBILE)
+       ========================================= */
+    @media (max-width: 1024px) {
+      .catalogo-grid,
+      .servicos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid,
+      .agendamento-wrapper,
+      .sobre-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .hero-floating-card {
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .hero {
+        padding: 96px 0 52px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .catalogo-grid,
+      .servicos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .agendamento-wrapper {
+        padding: 20px 14px;
+        gap: 20px;
+      }
+
+      .form-box {
+        padding: 16px 12px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        padding: 9px 10px;
+        font-size: 0.84rem;
+      }
+
+      .modal-layout {
+        flex-direction: column;
+      }
+
+      .modal-img {
+        width: 100%;
+        height: auto;
+        min-height: 170px;
+        max-height: 230px;
+      }
+
+      .modal-body {
+        padding: 16px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .stat-item strong {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="brand">
+        <div class="brand-badge">T</div>
+        <div class="brand-text">
+          <span class="brand-name" id="headerBrandName">TRANCISTA</span>
+          <span class="brand-sub" id="headerBrandSub">Beleza & Arte Afro</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#catalogo">Catálogo & Valores</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#agendar" class="btn-nav-cta">Pré-Agendar</a></li>
+      </ul>
+
+      <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- BACKDROP + DRAWER LATERAL (DIREITA -> ESQUERDA) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="drawer-header">
+        <span class="drawer-title">Menu</span>
+        <button type="button" class="drawer-close-btn" id="btnCloseDrawer" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <nav class="drawer-links">
+        <a href="#inicio">Início <span>→</span></a>
+        <a href="#catalogo">Catálogo & Valores <span>→</span></a>
+        <a href="#servicos">Serviços & Cuidados <span>→</span></a>
+        <a href="#sobre">Sobre o Studio <span>→</span></a>
+        <a href="#agendar" class="drawer-cta">Solicitar Pré-Agendamento <span>✦</span></a>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      Atendimento com hora marcada • Simule seu orçamento online
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">✦ Atendimento Personalizado • Hora Marcada</div>
+        <h1>Sua identidade em cada <span>trança & detalhe</span></h1>
+        <p class="hero-desc">
+          Especialista em tranças afro, Box Braids, Knotless, Nagô, Twist e colocação de Lace.
+          Escolha seu modelo no catálogo, simule o valor na hora e envie seu pré-agendamento direto pelo WhatsApp.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#agendar" class="btn-primary-gold">Agendar pelo WhatsApp</a>
+          <a href="#catalogo" class="btn-outline-gold">Ver Modelos & Preços</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>+500</strong>
+            <span>Clientes atendidas</span>
+          </div>
+          <div class="stat-item">
+            <strong>6+ Anos</strong>
+            <span>De experiência</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Acabamento sem dor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img
+            src="https://images.pexels.com/photos/13767165/pexels-photo-13767165.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Mulher negra com tranças Box Braids longas"
+          />
+        </div>
+        <div class="hero-floating-card">
+          <small>Pré-Agendamento Online</small>
+          <p>Simule o valor por comprimento e envie tudo pronto no WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE TRANÇAS & VALORES -->
+  <section id="catalogo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Catálogo & Tabela de Preços</span>
+        <h2 class="section-title">Modelos de Tranças</h2>
+        <p class="section-subtitle">
+          Clique em <strong>Detalhes</strong> para conferir todos os comprimentos e valores ou selecione direto para preencher o pré-agendamento.
+        </p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos os Modelos</button>
+        <button type="button" class="filter-btn" data-filter="raiz">Tranças de Raiz (Nagô / Embutida)</button>
+        <button type="button" class="filter-btn" data-filter="soltas">Tranças Soltas & Twist</button>
+      </div>
+
+      <div class="catalogo-grid" id="catalogoGrid"></div>
+    </div>
+  </section>
+
+  <!-- OUTROS SERVIÇOS & CUIDADOS -->
+  <section class="servicos-section" id="servicos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Cuidado Completo</span>
+        <h2 class="section-title">Outros Serviços & Manutenção</h2>
+        <p class="section-subtitle">
+          Técnicas complementares para instalação segura, renovação do visual e saúde do couro cabeludo.
+        </p>
+      </div>
+
+      <div class="servicos-grid" id="servicosGrid"></div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO DE PRÉ-AGENDAMENTO WHATSAPP -->
+  <section id="agendar">
+    <div class="container">
+      <div class="agendamento-wrapper">
+        <div class="agendamento-info">
+          <span class="section-tag">Nosso Diferencial</span>
+          <h3>Pré-Agendamento <span>Rápido no WhatsApp</span></h3>
+          <p>
+            Sem trocas infinitas de mensagens para descobrir preços e disponibilidade. Preencha ao lado e envie sua ficha pronta para confirmação.
+          </p>
+
+          <ul class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <span>Escolha o modelo de trança ou serviço e o comprimento desejado.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span>Informe se já possui a fibra (jumbo) ou se deseja incluir no orçamento.</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span>Selecione a data e o período (Manhã, Tarde ou Noite) e confirme o horário exato no WhatsApp.</span>
+            </li>
+          </ul>
+
+          <div class="info-box-aviso">
+            <strong>Importante:</strong> O envio do formulário realiza um <em>pré-agendamento</em>. A reserva definitiva da cadeira é confirmada pela profissional via WhatsApp.
+          </div>
+        </div>
+
+        <div class="form-box">
+          <form id="formPreAgendamento">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cliNome">Seu Nome *</label>
+                <input type="text" id="cliNome" placeholder="Ex: Camila Santos" required />
+              </div>
+
+              <div class="field">
+                <label for="cliServico">Modelo / Serviço *</label>
+                <select id="cliServico" required></select>
+              </div>
+
+              <div class="field">
+                <label for="cliOpcao">Comprimento / Categoria *</label>
+                <select id="cliOpcao" required></select>
+              </div>
+
+              <div class="field">
+                <label for="cliMaterial">Material (Jumbo / Fibra) *</label>
+                <select id="cliMaterial" required>
+                  <option value="Vou levar meu próprio material">Vou levar meu próprio material</option>
+                  <option value="Quero incluir o material no orçamento">Quero incluir o material no orçamento</option>
+                  <option value="Não utiliza extensão (cabelo natural)">Não utiliza extensão (cabelo natural)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="cliData">Data de preferência *</label>
+                <input type="date" id="cliData" required />
+              </div>
+
+              <div class="field">
+                <label for="cliPeriodo">Período de preferência *</label>
+                <select id="cliPeriodo" required>
+                  <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                  <option value="Tarde (13h às 17h)">Tarde (13h às 17h)</option>
+                  <option value="Noite (a partir das 18h — a combinar)">Noite (a partir das 18h — a combinar)</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="cliObs">Observações (opcional)</label>
+                <textarea id="cliObs" rows="2" placeholder="Ex: Cor desejada (preto, castanho, mel), tamanho do cabelo natural..."></textarea>
+              </div>
+            </div>
+
+            <div class="price-summary-box" id="resumoOrcamento">
+              <div class="price-summary-top">
+                <span>Valor estimado (mão de obra):</span>
+                <strong id="valorEstimadoTexto">R$ 0,00</strong>
+              </div>
+              <small id="materialEstimadoTexto">Selecione um modelo acima para visualizar a média de material.</small>
+            </div>
+
+            <button type="submit" class="btn-whatsapp-submit">
+              Enviar Pré-Agendamento no WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE A PROFISSIONAL -->
+  <section id="sobre" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container sobre-grid">
+      <div class="sobre-foto">
+        <img
+          src="https://images.pexels.com/photos/31831215/pexels-photo-31831215.jpeg?auto=compress&cs=tinysrgb&w=800"
+          alt="Profissional trancista realizando tranças afro"
+        />
+      </div>
+
+      <div class="sobre-texto">
+        <span class="section-tag">Sobre o Studio</span>
+        <h3>Tradição, técnica e <span>autoestima em cada fio</span></h3>
+        <p>
+          Especializada em tranças afro e penteados protetores, nossa missão é entregar um acabamento impecável
+          respeitando a saúde da raiz e o conforto durante todo o processo.
+        </p>
+        <p>
+          Cada atendimento é planejado de acordo com a textura do seu cabelo, formato do rosto e estilo de vida,
+          garantindo durabilidade, leveza e praticidade para o seu dia a dia.
+        </p>
+
+        <div class="diferenciais-chips">
+          <span class="chip">✓ Divisões Limpas e Simétricas</span>
+          <span class="chip">✓ Técnica Sem Tensão Excessiva</span>
+          <span class="chip">✓ Atendimento Feminino, Masculino e Infantil</span>
+          <span class="chip">✓ Orientação de Pós-Trança</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 id="footerBrand">TRANCISTA STUDIO</h4>
+          <p>Especialista em tranças afro, Box Braids, Knotless, Nagô, Twist e cuidados capilares com hora marcada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Horário & Atendimento</h4>
+          <ul>
+            <li>Segunda a Sábado: 08h às 19h</li>
+            <li>Atendimento mediante pré-agendamento</li>
+            <li id="footerEndereco">Endereço: Seu Bairro / Cidade - SP</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato Direto</h4>
+          <ul>
+            <li id="footerWhats">WhatsApp: (11) 99999-9999</li>
+            <li id="footerInsta">Instagram: @trancista.studio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="anoAtual"></span> Trancista. Todos os direitos reservados.</span>
+        <span>Template Comercial — Catálogo & Pré-Agendamento Online</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETALHES DO MODELO -->
+  <dialog id="modalDetalhes">
+    <div class="modal-layout">
+      <img class="modal-img" id="modalImg" src="" alt="Modelo de trança" />
+      <div class="modal-body">
+        <div class="modal-top">
+          <h3 id="modalTitulo"></h3>
+          <button type="button" class="btn-close-modal" id="btnFecharModal" aria-label="Fechar">✕</button>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-table">
+          <h4>Tabela de Valores por Comprimento</h4>
+          <ul id="modalListaValores"></ul>
+          <small id="modalMaterialInfo"></small>
+        </div>
+
+        <button type="button" class="btn-primary-gold" style="width: 100%;" id="btnModalAgendar">
+          Selecionar este modelo para agendar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a href="#agendar" class="whatsapp-float">
+    Agendar Horário
+  </a>
+
+  <!-- Botão flutuante esquerda: Assinatura Devaneio -->
+    <a href="../index.html" class="more-models-float devaneio-float-bg" style="position: fixed; left: 20px; bottom: 20px; z-index: 9999; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; text-decoration: none; width: auto; height: auto; max-width: none; max-height: none; background: linear-gradient(135deg, #060b19 0%, #0d152d 100%); border: 1px solid rgba(0, 212, 255, 0.35); box-shadow: 0 4px 16px rgba(157, 43, 245, 0.25);" aria-label="Criado por Devaneio – Ver portfólio">
+      <img src="../img/mark.png" alt="" width="16" height="16" aria-hidden="true" style="width: 16px; height: 16px; min-width: 16px; min-height: 16px; max-width: 16px; max-height: 16px; object-fit: contain; display: block; flex-shrink: 0;">
+      <span class="devaneio-wordmark" style="font-size: 13px; line-height: 1; white-space: nowrap; font-weight: 700; letter-spacing: -0.02em;"><span class="devaneio-dev" style="color: #00d4ff; font-style: italic;">DEV</span><span class="devaneio-aneio" style="color: #f8fafc;">ane</span><span class="devaneio-i" style="color: #f8fafc; text-shadow: 0 -1px 0 #9d2bf5;">i</span><span class="devaneio-o" style="color: #f8fafc;">o</span></span>
+    </a>
+
+  <script>
+    'use strict';
+
+    /**
+     * =========================================================================
+     * CONFIGURAÇÃO RÁPIDA DO TEMPLATE (PERSONALIZE AQUI PARA CADA CLIENTE)
+     * =========================================================================
+     */
+    const CONFIG_ESTUDIO = {
+      nomeEstudio: 'TRANCISTA',
+      subtitulo: 'Beleza & Arte Afro',
+      whatsappNumero: '5511999999999', // Apenas números com DDI + DDD
+      whatsappExibicao: '(11) 99999-9999',
+      instagram: '@trancista.studio',
+      endereco: 'Rua Exemplo, 123 - Centro, São Paulo - SP'
+    };
+
+    /**
+     * Todas as imagens abaixo são fotos reais verificadas de penteados afro,
+     * box braids, nagô (cornrows), twist e cuidados capilares (Pexels CDN).
+     */
+    const CATALOGO_TRANCAS = [
+      {
+        id: 'box-braids',
+        categoria: 'soltas',
+        categoriaLabel: 'Soltas',
+        nome: 'Box Braids Clássica',
+        imagem: 'https://images.pexels.com/photos/10398045/pexels-photo-10398045.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Tranças soltas tradicionais com divisões quadradas simétricas e excelente durabilidade.',
+        descricao: 'Modelo versátil que permite inúmeros penteados (coque, rabo de cavalo, meio preso). Feita com fibra sintética jumbo de alta qualidade e acabamento selado.',
+        materialInfo: 'Média de uso: 2 pacotes de jumbo (não incluso no valor base).',
+        opcoes: [
+          { label: 'Curto / Ombro', preco: 160 },
+          { label: 'Médio (Meio das costas)', preco: 200 },
+          { label: 'Longo (Cintura)', preco: 240 }
+        ]
+      },
+      {
+        id: 'knotless-braids',
+        categoria: 'soltas',
+        categoriaLabel: 'Sem Nó',
+        nome: 'Knotless Braids (Sem Nó)',
+        imagem: 'https://images.pexels.com/photos/14000152/pexels-photo-14000152.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Início natural sem nó aparente na raiz, garantindo leveza, conforto e menos tensão.',
+        descricao: 'A fibra é alimentada gradualmente a partir do cabelo natural, eliminando o nó na raiz. Proporciona caimento natural desde o primeiro dia e maior mobilidade.',
+        materialInfo: 'Média de uso: 2 pacotes de jumbo (não incluso).',
+        opcoes: [
+          { label: 'Curto / Ombro', preco: 180 },
+          { label: 'Médio (Meio das costas)', preco: 220 },
+          { label: 'Longo (Cintura)', preco: 260 }
+        ]
+      },
+      {
+        id: 'nago-rasteira',
+        categoria: 'raiz',
+        categoriaLabel: 'Raiz',
+        nome: 'Nagô Rasteira / Desenhada',
+        imagem: 'https://images.pexels.com/photos/11728787/pexels-photo-11728787.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Tranças rentes ao couro cabeludo com linhas retas ou desenhos geométricos personalizados.',
+        descricao: 'Clássica, prática e cheia de identidade. Pode ser feita no cabelo natural ou com alimentação de fibra jumbo para alongamento.',
+        materialInfo: 'Cabelo natural ou até 1 pacote de jumbo opcional.',
+        opcoes: [
+          { label: 'Topo / Masculino', preco: 70 },
+          { label: 'Cabeça toda (Sem extensão)', preco: 95 },
+          { label: 'Cabeça toda (Com extensão)', preco: 130 }
+        ]
+      },
+      {
+        id: 'embutida-boxeadora',
+        categoria: 'raiz',
+        categoriaLabel: 'Raiz',
+        nome: 'Boxeadora & Embutidas',
+        imagem: 'https://images.pexels.com/photos/5672900/pexels-photo-5672900.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Tranças embutidas firmes com acabamento esportivo e moderno, ideais para o dia a dia.',
+        descricao: 'Modelo rápido de fazer com efeito marcante, podendo ser finalizado com extensão de jumbo na cor de sua preferência.',
+        materialInfo: 'Média de uso: 1 pacote de jumbo (não incluso).',
+        opcoes: [
+          { label: 'Médio (Meio das costas)', preco: 90 },
+          { label: 'Longo (Cintura)', preco: 110 },
+          { label: 'Com alimentação extra / desenhos', preco: 130 }
+        ]
+      },
+      {
+        id: 'butterfly-locs',
+        categoria: 'soltas',
+        categoriaLabel: 'Texturizada',
+        nome: 'Butterfly Locs (Borboleta)',
+        imagem: 'https://images.pexels.com/photos/8514938/pexels-photo-8514938.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Visual despojado e volumoso com alças soltas texturizadas ao longo do comprimento.',
+        descricao: 'Estilo moderno com aparência orgânica e leve, criando movimento e volume sofisticado sem pesar nos fios.',
+        materialInfo: 'Média de uso: 2 a 3 pacotes de fibra (não incluso).',
+        opcoes: [
+          { label: 'Curto / Chanel (Ombro)', preco: 190 },
+          { label: 'Médio (Meio das costas)', preco: 230 },
+          { label: 'Longo (Cintura)', preco: 270 }
+        ]
+      },
+      {
+        id: 'senegalese-twist',
+        categoria: 'soltas',
+        categoriaLabel: 'Twist',
+        nome: 'Senegalese / Passion Twist',
+        imagem: 'https://images.pexels.com/photos/38090158/pexels-photo-38090158.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Trança torcida em duas mechas que entrega leveza, brilho e balanço natural.',
+        descricao: 'Feita torcendo duas mechas entrelaçadas com fibra sintética, resultando em um acabamento elegante, macio e super leve.',
+        materialInfo: 'Média de uso: 2 pacotes de fibra específica ou jumbo (não incluso).',
+        opcoes: [
+          { label: 'Curto / Ombro', preco: 170 },
+          { label: 'Médio (Meio das costas)', preco: 200 },
+          { label: 'Longo (Cintura)', preco: 240 }
+        ]
+      },
+      {
+        id: 'nago-grossa',
+        categoria: 'raiz',
+        categoriaLabel: 'Raiz',
+        nome: 'Nagô Grossa (Fulani / Gomos)',
+        imagem: 'https://images.pexels.com/photos/17463802/pexels-photo-17463802.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Gomos mais largos e estruturados para um visual imponente e aplicação ágil.',
+        descricao: 'Divisões mais largas que destacam o desenho dos gomos e reduzem o tempo na cadeira sem abrir mão da durabilidade.',
+        materialInfo: 'Média de uso: 1 a 2 pacotes de jumbo (não incluso).',
+        opcoes: [
+          { label: 'Topo / Masculino', preco: 80 },
+          { label: 'Cabeça toda (Médio)', preco: 120 },
+          { label: 'Cabeça toda (Longo)', preco: 145 }
+        ]
+      },
+      {
+        id: 'trancas-micangas',
+        categoria: 'raiz',
+        categoriaLabel: 'Infantil & Adulto',
+        nome: 'Tranças com Miçangas',
+        imagem: 'https://images.pexels.com/photos/38007344/pexels-photo-38007344.jpeg?auto=compress&cs=tinysrgb&w=800',
+        resumo: 'Finalização personalizada com miçangas acrílicas, amadeiradas ou anéis decorativos.',
+        descricao: 'Ideal para público infantil, juvenil e adulto que busca um toque de brilho e personalidade nas pontas das tranças.',
+        materialInfo: 'Média de uso: 1 a 2 pacotes de jumbo + miçangas (não inclusos).',
+        opcoes: [
+          { label: 'Infantil / Curto (Ombro)', preco: 110 },
+          { label: 'Médio (Meio das costas)', preco: 140 },
+          { label: 'Longo (Cintura)', preco: 170 }
+        ]
+      }
+    ];
+
+    const OUTROS_SERVICOS = [
+      {
+        id: 'srv-lace',
+        nome: 'Aplicação de Lace / Front Lace',
+        imagem: 'https://images.pexels.com/photos/32271096/pexels-photo-32271096.jpeg?auto=compress&cs=tinysrgb&w=800',
+        descricao: 'Preparação com trança base, ajuste de tela, colagem/costura segura e baby hair natural.',
+        precoBase: 150,
+        materialInfo: 'Necessário trazer a Lace higienizada.'
+      },
+      {
+        id: 'srv-entrelace',
+        nome: 'Entrelace & Apliques',
+        imagem: 'https://images.pexels.com/photos/20640280/pexels-photo-20640280.jpeg?auto=compress&cs=tinysrgb&w=800',
+        descricao: 'Colocação de telas orgânicas ou humanas com acabamento disfarçado e volume natural.',
+        precoBase: 160,
+        materialInfo: 'Média de 1 pacote de cabelo orgânico/humano.'
+      },
+      {
+        id: 'srv-manutencao',
+        nome: 'Manutenção de Tranças',
+        imagem: 'https://images.pexels.com/photos/34299110/pexels-photo-34299110.jpeg?auto=compress&cs=tinysrgb&w=800',
+        descricao: 'Refazimento da fileira frontal/nuca e higienização para prolongar a durabilidade do penteado.',
+        precoBase: 85,
+        materialInfo: 'Inclui alinhamento e finalização com mousse.'
+      },
+      {
+        id: 'srv-hidronutricao',
+        nome: 'Hidronutrição & Retirada',
+        imagem: 'https://images.pexels.com/photos/7388936/pexels-photo-7388936.jpeg?auto=compress&cs=tinysrgb&w=800',
+        descricao: 'Remoção cuidadosa das tranças, desembaraço sem quebra e tratamento nutritivo profundo.',
+        precoBase: 90,
+        materialInfo: 'Produtos profissionais inclusos no atendimento.'
+      }
+    ];
+
+    // =========================================================================
+    // UTILITÁRIOS
+    // =========================================================================
+    function formatarBRL(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO) return '';
+      const [ano, mes, dia] = dataISO.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function obterHojeISO() {
+      const d = new Date();
+      const ano = d.getFullYear();
+      const mes = String(d.getMonth() + 1).padStart(2, '0');
+      const dia = String(d.getDate()).padStart(2, '0');
+      return `${ano}-${mes}-${dia}`;
+    }
+
+    // =========================================================================
+    // APLICAR CONFIGURAÇÕES DO ESTÚDIO
+    // =========================================================================
+    document.getElementById('headerBrandName').textContent = CONFIG_ESTUDIO.nomeEstudio;
+    document.getElementById('headerBrandSub').textContent = CONFIG_ESTUDIO.subtitulo;
+    document.getElementById('footerBrand').textContent = `${CONFIG_ESTUDIO.nomeEstudio} STUDIO`;
+    document.getElementById('footerEndereco').textContent = `Endereço: ${CONFIG_ESTUDIO.endereco}`;
+    document.getElementById('footerWhats').textContent = `WhatsApp: ${CONFIG_ESTUDIO.whatsappExibicao}`;
+    document.getElementById('footerInsta').textContent = `Instagram: ${CONFIG_ESTUDIO.instagram}`;
+    document.getElementById('anoAtual').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // MENU DRAWER LATERAL (DIREITA -> ESQUERDA)
+    // =========================================================================
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+
+    function abrirDrawer() {
+      mobileDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      mobileDrawer.setAttribute('aria-hidden', 'false');
+      btnMobileMenu.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharDrawer() {
+      mobileDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      btnMobileMenu.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    btnMobileMenu.addEventListener('click', abrirDrawer);
+    btnCloseDrawer.addEventListener('click', fecharDrawer);
+    drawerBackdrop.addEventListener('click', fecharDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        fecharDrawer();
+      }
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', fecharDrawer);
+    });
+
+    // =========================================================================
+    // RENDERIZAR CATÁLOGO & FILTROS
+    // =========================================================================
+    const catalogoGrid = document.getElementById('catalogoGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function renderizarCatalogo(filtro = 'todos') {
+      catalogoGrid.innerHTML = '';
+      const itens = filtro === 'todos'
+        ? CATALOGO_TRANCAS
+        : CATALOGO_TRANCAS.filter(item => item.categoria === filtro);
+
+      itens.forEach(item => {
+        const menorValor = Math.min(...item.opcoes.map(o => o.preco));
+        const card = document.createElement('article');
+        card.className = 'card-tranca';
+        card.innerHTML = `
+          <div class="card-tranca-img">
+            <span class="card-badge-cat">${item.categoriaLabel}</span>
+            <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
+          </div>
+          <div class="card-tranca-body">
+            <div>
+              <h3>${item.nome}</h3>
+              <p>${item.resumo}</p>
+            </div>
+            <div>
+              <div class="card-price-tag">A partir de ${formatarBRL(menorValor)}</div>
+              <div class="card-actions">
+                <button type="button" class="btn-card-sec" data-detalhe="${item.id}">Detalhes</button>
+                <button type="button" class="btn-card-pri" data-agendar="${item.id}">Agendar</button>
+              </div>
+            </div>
+          </div>
+        `;
+        catalogoGrid.appendChild(card);
+      });
+
+      catalogoGrid.querySelectorAll('[data-detalhe]').forEach(btn => {
+        btn.addEventListener('click', () => abrirModalDetalhes(btn.getAttribute('data-detalhe')));
+      });
+
+      catalogoGrid.querySelectorAll('[data-agendar]').forEach(btn => {
+        btn.addEventListener('click', () => selecionarParaAgendamento(btn.getAttribute('data-agendar')));
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderizarCatalogo(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // =========================================================================
+    // RENDERIZAR OUTROS SERVIÇOS
+    // =========================================================================
+    const servicosGrid = document.getElementById('servicosGrid');
+
+    function renderizarServicos() {
+      servicosGrid.innerHTML = '';
+      OUTROS_SERVICOS.forEach(srv => {
+        const card = document.createElement('article');
+        card.className = 'card-servico';
+        card.innerHTML = `
+          <img src="${srv.imagem}" alt="${srv.nome}" loading="lazy" />
+          <div class="card-servico-content">
+            <div>
+              <h3>${srv.nome}</h3>
+              <p>${srv.descricao}</p>
+            </div>
+            <div class="card-servico-footer">
+              <span>A partir de ${formatarBRL(srv.precoBase)}</span>
+              <button type="button" class="btn-link-agendar" data-srv="${srv.id}">Agendar →</button>
+            </div>
+          </div>
+        `;
+        servicosGrid.appendChild(card);
+      });
+
+      servicosGrid.querySelectorAll('[data-srv]').forEach(btn => {
+        btn.addEventListener('click', () => selecionarParaAgendamento(btn.getAttribute('data-srv')));
+      });
+    }
+
+    // =========================================================================
+    // MODAL DE DETALHES
+    // =========================================================================
+    const modalDetalhes = document.getElementById('modalDetalhes');
+    const btnFecharModal = document.getElementById('btnFecharModal');
+    const btnModalAgendar = document.getElementById('btnModalAgendar');
+    let modeloSelecionadoModal = null;
+
+    function abrirModalDetalhes(id) {
+      const item = CATALOGO_TRANCAS.find(t => t.id === id);
+      if (!item) return;
+
+      modeloSelecionadoModal = item.id;
+      document.getElementById('modalImg').src = item.imagem;
+      document.getElementById('modalImg').alt = item.nome;
+      document.getElementById('modalTitulo').textContent = item.nome;
+      document.getElementById('modalDesc').textContent = item.descricao;
+      document.getElementById('modalMaterialInfo').textContent = item.materialInfo;
+
+      const lista = document.getElementById('modalListaValores');
+      lista.innerHTML = '';
+      item.opcoes.forEach(op => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${op.label}</span><strong>${formatarBRL(op.preco)}</strong>`;
+        lista.appendChild(li);
+      });
+
+      modalDetalhes.showModal();
+    }
+
+    btnFecharModal.addEventListener('click', () => modalDetalhes.close());
+    modalDetalhes.addEventListener('click', (e) => {
+      if (e.target === modalDetalhes) modalDetalhes.close();
+    });
+
+    btnModalAgendar.addEventListener('click', () => {
+      modalDetalhes.close();
+      if (modeloSelecionadoModal) {
+        selecionarParaAgendamento(modeloSelecionadoModal);
+      }
+    });
+
+    // =========================================================================
+    // FORMULÁRIO INTELIGENTE DE PRÉ-AGENDAMENTO
+    // =========================================================================
+    const cliServico = document.getElementById('cliServico');
+    const cliOpcao = document.getElementById('cliOpcao');
+    const cliData = document.getElementById('cliData');
+    const valorEstimadoTexto = document.getElementById('valorEstimadoTexto');
+    const materialEstimadoTexto = document.getElementById('materialEstimadoTexto');
+    const formPreAgendamento = document.getElementById('formPreAgendamento');
+
+    function todosOsItensAgendaveis() {
+      const trancas = CATALOGO_TRANCAS.map(t => ({
+        id: t.id,
+        nome: t.nome,
+        materialInfo: t.materialInfo,
+        opcoes: t.opcoes
+      }));
+
+      const servicos = OUTROS_SERVICOS.map(s => ({
+        id: s.id,
+        nome: s.nome,
+        materialInfo: s.materialInfo,
+        opcoes: [{ label: 'Atendimento Padrão', preco: s.precoBase }]
+      }));
+
+      return [...trancas, ...servicos];
+    }
+
+    function popularSelectServicos() {
+      const itens = todosOsItensAgendaveis();
+      cliServico.innerHTML = '';
+      itens.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.nome;
+        cliServico.appendChild(opt);
+      });
+      atualizarOpcoesComprimento();
+    }
+
+    function atualizarOpcoesComprimento() {
+      const itens = todosOsItensAgendaveis();
+      const selecionado = itens.find(i => i.id === cliServico.value);
+      if (!selecionado) return;
+
+      cliOpcao.innerHTML = '';
+      selecionado.opcoes.forEach((op, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${op.label} — ${formatarBRL(op.preco)}`;
+        cliOpcao.appendChild(opt);
+      });
+      atualizarResumoValor();
+    }
+
+    function atualizarResumoValor() {
+      const itens = todosOsItensAgendaveis();
+      const selecionado = itens.find(i => i.id === cliServico.value);
+      if (!selecionado) return;
+
+      const idx = Number(cliOpcao.value || 0);
+      const op = selecionado.opcoes[idx];
+      valorEstimadoTexto.textContent = formatarBRL(op.preco);
+      materialEstimadoTexto.textContent = selecionado.materialInfo;
+    }
+
+    function selecionarParaAgendamento(id) {
+      cliServico.value = id;
+      atualizarOpcoesComprimento();
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    cliServico.addEventListener('change', atualizarOpcoesComprimento);
+    cliOpcao.addEventListener('change', atualizarResumoValor);
+
+    // Bloqueia datas passadas no calendário
+    cliData.setAttribute('min', obterHojeISO());
+
+    formPreAgendamento.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const itens = todosOsItensAgendaveis();
+      const selecionado = itens.find(i => i.id === cliServico.value);
+      const op = selecionado.opcoes[Number(cliOpcao.value)];
+
+      const nome = document.getElementById('cliNome').value.trim();
+      const material = document.getElementById('cliMaterial').value;
+      const data = formatarDataBR(cliData.value);
+      const periodo = document.getElementById('cliPeriodo').value;
+      const obs = document.getElementById('cliObs').value.trim();
+
+      let mensagem =
+        `Olá! Vim pelo site *${CONFIG_ESTUDIO.nomeEstudio}* e gostaria de solicitar um pré-agendamento:%0A%0A` +
+        `*Cliente:* ${encodeURIComponent(nome)}%0A` +
+        `*Serviço:* ${encodeURIComponent(selecionado.nome)}%0A` +
+        `*Opção:* ${encodeURIComponent(op.label)}%0A` +
+        `*Material:* ${encodeURIComponent(material)}%0A` +
+        `*Data desejada:* ${encodeURIComponent(data)}%0A` +
+        `*Período:* ${encodeURIComponent(periodo)}%0A` +
+        `*Valor estimado:* ${encodeURIComponent(formatarBRL(op.preco))}`;
+
+      if (obs) {
+        mensagem += `%0A*Observações:* ${encodeURIComponent(obs)}`;
+      }
+
+      const urlWhats = `https://wa.me/${CONFIG_ESTUDIO.whatsappNumero}?text=${mensagem}`;
+      window.open(urlWhats, '_blank', 'noopener,noreferrer');
+    });
+
+    // Inicializar
+    renderizarCatalogo();
+    renderizarServicos();
+    popularSelectServicos();
+  </script>
+</body>
+</html>

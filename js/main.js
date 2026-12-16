@@ -21,7 +21,7 @@
     { id: "reformas", slug: "reformas", name: "Reformas", desc: "Qualidade em fotos e vídeos, área de atuação e orçamento pelo WhatsApp." },
     { id: "mecanico", slug: "mecanico", name: "Oficina Mecânica", desc: "Serviços automotivos, fotos da oficina, rota no Maps e orçamento." },
     { id: "cabelereiro", slug: "cabelereiro", name: "Cabeleireiro", desc: "Cortes, colorações e transformações, serviços e agendamento." },
-    { id: "trancista", slug: "odonto", name: "Trancista", desc: "Modelos de tranças e cortes, estilos, cuidados e agendamento." }
+    { id: "trancista", slug: "trancista", name: "Trancista", desc: "Modelos de tranças e cortes, estilos, cuidados e agendamento." }
   ];
 
   var grid = document.getElementById("templatesGrid");
