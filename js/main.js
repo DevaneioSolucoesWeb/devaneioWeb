@@ -17,7 +17,7 @@
     { id: "manicure", slug: "manicure", name: "Manicure", desc: "Portfólio com fotos e vídeos, tabela de serviços e agendamento rápido." },
     { id: "pedicure", slug: "pedicure", name: "Pedicure", desc: "Esmaltação e spa dos pés com fotos dos resultados e mapa de localização." },
     { id: "designunha", slug: "designunha", name: "Design de Unhas", desc: "Alongamento e manutenção com fotos em detalhe e avaliações de clientes." },
-    { id: "designsombran", slug: "odonto", name: "Design de Sobrancelhas", desc: "Antes e depois, técnicas destacadas e agendamento pelo WhatsApp." },
+    { id: "designsombran", slug: "sobrancelha", name: "Design de Sobrancelhas", desc: "Antes e depois, técnicas destacadas e agendamento pelo WhatsApp." },
     { id: "reformas", slug: "odonto", name: "Reformas", desc: "Qualidade em fotos e vídeos, área de atuação e orçamento pelo WhatsApp." },
     { id: "mecanico", slug: "odonto", name: "Oficina Mecânica", desc: "Serviços automotivos, fotos da oficina, rota no Maps e orçamento." },
     { id: "cabelereiro", slug: "odonto", name: "Cabeleireiro", desc: "Cortes, colorações e transformações, serviços e agendamento." },
