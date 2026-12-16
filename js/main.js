@@ -20,7 +20,7 @@
     { id: "designsombran", slug: "sobrancelha", name: "Design de Sobrancelhas", desc: "Antes e depois, técnicas destacadas e agendamento pelo WhatsApp." },
     { id: "reformas", slug: "odonto", name: "Reformas", desc: "Qualidade em fotos e vídeos, área de atuação e orçamento pelo WhatsApp." },
     { id: "mecanico", slug: "odonto", name: "Oficina Mecânica", desc: "Serviços automotivos, fotos da oficina, rota no Maps e orçamento." },
-    { id: "cabelereiro", slug: "odonto", name: "Cabeleireiro", desc: "Cortes, colorações e transformações, serviços e agendamento." },
+    { id: "cabelereiro", slug: "cabelereiro", name: "Cabeleireiro", desc: "Cortes, colorações e transformações, serviços e agendamento." },
     { id: "trancista", slug: "odonto", name: "Trancista", desc: "Modelos de tranças e cortes, estilos, cuidados e agendamento." }
   ];
 
