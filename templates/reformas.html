@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reformas Residencial</title>
+  <meta name="description" content="Serviços completos de elétrica, hidráulica, pintura, alvenaria e manutenção residencial com garantia e agendamento rápido." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            grafite: {
+              950: '#09090b',
+              900: '#18181b',
+              800: '#27272a',
+              700: '#3f3f46',
+            },
+            verde: {
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilização customizada para os cards selecionáveis do formulário */
+    .service-card.selected {
+      border-color: #22c55e;
+      background-color: rgba(34, 197, 94, 0.14);
+    }
+    .service-card.selected .check-badge {
+      background-color: #22c55e;
+      border-color: #22c55e;
+      color: #09090b;
+    }
+    .service-card.selected .service-icon {
+      color: #22c55e;
+    }
+    /* Ajuste do ícone de calendário no tema escuro */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+    /* Botão flutuante esquerda: Assinatura Devaneio */
+    .more-models-float.devaneio-float-bg {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .more-models-float.devaneio-float-bg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.35) !important;
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 antialiased selection:bg-verde-500 selection:text-grafite-950">
+
+  <!-- TOPBAR / NAVBAR -->
+  <header class="sticky top-0 z-50 bg-grafite-900/95 backdrop-blur border-b border-grafite-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-verde-500 flex items-center justify-center text-grafite-950 font-extrabold shadow-md shadow-verde-500/20 group-hover:scale-105 transition">
+          <i data-lucide="hammer" class="w-5 h-5"></i>
+        </div>
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight">Reformas <span class="text-verde-500">Residencial</span></span>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#" class="hover:text-verde-500 transition">Início</a>
+        <a href="#servicos" class="hover:text-verde-500 transition">Serviços</a>
+        <a href="#diferenciais" class="hover:text-verde-500 transition">Diferenciais</a>
+        <a href="#obras" class="hover:text-verde-500 transition">Obras Realizadas</a>
+        <a href="#faq" class="hover:text-verde-500 transition">Dúvidas</a>
+      </nav>
+
+      <!-- Ações Direita (Desktop CTA + Botão Hambúrguer Mobile) -->
+      <div class="flex items-center gap-2.5">
+        <a href="#form-card" class="hidden sm:inline-flex items-center gap-2 bg-verde-600 hover:bg-verde-500 text-white font-semibold text-sm px-4 py-2.5 rounded-lg transition shadow-sm">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          <span>Agendar Visita</span>
+        </a>
+
+        <!-- Botão Hambúrguer Mobile -->
+        <button type="button" id="mobile-menu-open" aria-label="Abrir menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-grafite-800 border border-grafite-700 text-zinc-200 hover:text-verde-500 hover:border-verde-500/50 transition cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAWER MENU MOBILE (DIREITA PARA ESQUERDA) -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+  
+  <aside id="mobile-menu-drawer" aria-hidden="true" class="fixed top-0 right-0 bottom-0 z-[70] w-72 max-w-[82vw] bg-grafite-900 border-l border-grafite-800 text-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col md:hidden">
+    <!-- Cabeçalho do Drawer -->
+    <div class="h-16 px-5 flex items-center justify-between border-b border-grafite-800">
+      <span class="text-base font-extrabold tracking-tight">Menu <span class="text-verde-500">Navegação</span></span>
+      <button type="button" id="mobile-menu-close" aria-label="Fechar menu" class="w-9 h-9 rounded-lg bg-grafite-800 text-zinc-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Links Mobile -->
+    <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+      <a href="#" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-grafite-800 hover:text-verde-500 transition">
+        <i data-lucide="home" class="w-4 h-4 text-verde-500"></i>
+        Início
+      </a>
+      <a href="#form-card" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-grafite-800 hover:text-verde-500 transition">
+        <i data-lucide="calendar-check" class="w-4 h-4 text-verde-500"></i>
+        Agendar Orçamento
+      </a>
+      <a href="#servicos" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-grafite-800 hover:text-verde-500 transition">
+        <i data-lucide="wrench" class="w-4 h-4 text-verde-500"></i>
+        Serviços
+      </a>
+      <a href="#diferenciais" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-grafite-800 hover:text-verde-500 transition">
+        <i data-lucide="shield-check" class="w-4 h-4 text-verde-500"></i>
+        Diferenciais
+      </a>
+      <a href="#obras" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-grafite-800 hover:text-verde-500 transition">
+        <i data-lucide="image" class="w-4 h-4 text-verde-500"></i>
+        Obras Realizadas
+      </a>
+      <a href="#faq" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-grafite-800 hover:text-verde-500 transition">
+        <i data-lucide="help-circle" class="w-4 h-4 text-verde-500"></i>
+        Dúvidas Frequentes
+      </a>
+    </nav>
+
+    <!-- Rodapé do Drawer -->
+    <div class="p-4 border-t border-grafite-800">
+      <a href="#form-card" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 bg-verde-500 hover:bg-verde-600 text-grafite-950 font-extrabold text-sm px-4 py-3 rounded-xl transition">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Agendar Visita Agora</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HERO + SIMULADOR DE AGENDAMENTO MULTI-SERVIÇO -->
+  <section id="agendar" class="relative bg-grafite-950 text-white pt-8 pb-14 lg:py-20 overflow-hidden">
+    <!-- Detalhe visual de fundo -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,197,94,0.12),transparent_45%)] pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Coluna Esquerda: Proposta de Valor -->
+        <div class="lg:col-span-5 space-y-5 pt-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-grafite-800 border border-grafite-700 text-verde-500 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-verde-500 animate-pulse"></span>
+            Atendimento Residencial e Comercial
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+            Sua reforma e manutenção resolvidas em <span class="text-verde-500">uma única visita.</span>
+          </h1>
+
+          <p class="text-zinc-400 text-sm sm:text-lg leading-relaxed">
+            De pequenos reparos elétricos e hidráulicos à pintura completa e alvenaria. Escolha tudo o que você precisa e agende sua visita técnica pelo WhatsApp.
+          </p>
+
+          <!-- Selos de Confiança (compacto no mobile) -->
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 pt-1">
+            <div class="flex items-start gap-2.5">
+              <div class="p-1.5 sm:p-2 rounded-lg bg-grafite-800 text-verde-500 shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-white">Garantia de Serviço</p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">Contrato e nota fiscal</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="p-1.5 sm:p-2 rounded-lg bg-grafite-800 text-verde-500 shrink-0">
+                <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-white">Hora Marcada</p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">Pontualidade na visita</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="p-1.5 sm:p-2 rounded-lg bg-grafite-800 text-verde-500 shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-white">Limpeza Pós-Obra</p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">Ambiente entregue limpo</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="p-1.5 sm:p-2 rounded-lg bg-grafite-800 text-verde-500 shrink-0">
+                <i data-lucide="layers" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-white">Equipe Completa</p>
+                <p class="text-[11px] sm:text-xs text-zinc-400">Várias áreas em um dia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Card Interativo de Pré-Agendamento -->
+        <div id="form-card" class="lg:col-span-7 scroll-mt-20">
+          <div class="bg-grafite-900 border-2 border-verde-500/35 rounded-2xl p-4 sm:p-8 shadow-2xl shadow-verde-500/5">
+            
+            <!-- Cabeçalho do Formulário e Indicador de Etapas -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 sm:pb-5 sm:mb-6 border-b border-grafite-800">
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-verde-500 mb-0.5">Agendar orçamento</span>
+                <h2 class="text-base sm:text-xl font-bold text-white" id="form-title">Como podemos te ajudar ?</h2>
+                <p class="text-xs text-zinc-400" id="form-subtitle">Toque nas opções abaixo para selecionar um ou mais serviço.</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold">
+                <!-- <span id="step-badge-1" class="px-2.5 py-1 rounded-md bg-verde-500 text-grafite-950">Serviços</span>
+                <span id="step-badge-2" class="px-2.5 py-1 rounded-md bg-grafite-800 text-zinc-400">Agendar</span> -->
+              </div>
+            </div>
+
+            <!-- ETAPA 1: SELEÇÃO MÚLTIPLA DE SERVIÇOS (COMPACTA NO MOBILE) -->
+            <div id="step-1">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3" id="services-grid">
+                
+                <!-- Card Elétrica -->
+                <button type="button" data-service="Elétrica" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="zap" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Elétrica</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Tomadas, chuveiro, LED</span>
+                  </div>
+                </button>
+
+                <!-- Card Hidráulica -->
+                <button type="button" data-service="Hidráulica" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="droplets" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Hidráulica</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Torneiras, vazamentos</span>
+                  </div>
+                </button>
+
+                <!-- Card Alvenaria / Pedreiro -->
+                <button type="button" data-service="Alvenaria e Pisos" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="brick-wall" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Alvenaria</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Pisos, reboco, drywall</span>
+                  </div>
+                </button>
+
+                <!-- Card Pintura -->
+                <button type="button" data-service="Pintura" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="paint-roller" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Pintura</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Interna, externa, massa</span>
+                  </div>
+                </button>
+
+                <!-- Card Montagem de Móveis -->
+                <button type="button" data-service="Montagem e Instalações" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="wrench" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Montagem</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Móveis, suporte TV, cortina</span>
+                  </div>
+                </button>
+
+                <!-- Card Serralheria / Portões -->
+                <button type="button" data-service="Portões e Serralheria" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="door-closed" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Portões</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Solda, fechadura, motor</span>
+                  </div>
+                </button>
+
+                <!-- Card Telhados e Calhas -->
+                <button type="button" data-service="Telhados e Calhas" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="home" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Telhados</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Goteiras, calhas, rufos</span>
+                  </div>
+                </button>
+
+                <!-- Card Jardinagem -->
+                <button type="button" data-service="Jardinagem" class="service-card group relative flex sm:flex-col items-center text-left sm:text-center gap-2.5 sm:gap-0 px-3 py-2.5 sm:p-4 rounded-xl bg-grafite-800/80 border border-grafite-700 hover:border-zinc-500 transition cursor-pointer">
+                  <span class="check-badge sm:absolute sm:top-2.5 sm:right-2.5 w-4 h-4 rounded border border-zinc-500 flex items-center justify-center text-[10px] font-bold shrink-0 transition">✓</span>
+                  <i data-lucide="trees" class="service-icon w-4 h-4 sm:w-7 sm:h-7 text-zinc-300 sm:mb-2 group-hover:text-verde-500 shrink-0 transition"></i>
+                  <div class="min-w-0">
+                    <span class="block text-xs sm:text-sm font-semibold text-white truncate">Jardinagem</span>
+                    <span class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Poda, grama, limpeza</span>
+                  </div>
+                </button>
+
+              </div>
+
+              <!-- Alerta de erro Etapa 1 -->
+              <p id="step1-error" class="hidden text-red-400 text-xs font-medium mt-3 flex items-center gap-1.5">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                Selecione pelo menos um serviço acima para avançar.
+              </p>
+
+              <!-- Rodapé Etapa 1 -->
+              <div class="mt-5 sm:mt-6 pt-4 border-t border-grafite-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs text-zinc-400 text-center sm:text-left" id="selected-counter">Nenhum serviço selecionado</span>
+                <button type="button" id="btn-to-step-2" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-verde-500 hover:bg-verde-600 text-grafite-950 font-extrabold text-sm px-6 py-3 rounded-xl transition cursor-pointer shadow-lg shadow-verde-500/20">
+                  <span>Avançar para Data e Dados</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- ETAPA 2: DATA, PERÍODO E DADOS DO CLIENTE -->
+            <form id="step-2" class="hidden space-y-4">
+              
+              <!-- Resumo dos serviços escolhidos -->
+              <div class="p-3 rounded-xl bg-grafite-800/80 border border-grafite-700 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs">
+                  <span class="text-zinc-400 block mb-1">Serviços selecionados:</span>
+                  <div id="selected-tags" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <button type="button" id="btn-back-step-1" class="text-xs text-verde-500 hover:underline font-semibold shrink-0 cursor-pointer">
+                  Alterar serviços
+                </button>
+              </div>
+
+              <!-- Data e Período -->
+              <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-4">
+                <div>
+                  <label for="visit-date" class="block text-xs font-semibold text-zinc-300 mb-1.5">Data preferida para visita *</label>
+                  <input type="date" id="visit-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-grafite-800 border border-grafite-700 text-white text-sm focus:outline-none focus:border-verde-500" />
+                </div>
+                <div>
+                  <label for="visit-period" class="block text-xs font-semibold text-zinc-300 mb-1.5">Melhor período *</label>
+                  <select id="visit-period" class="w-full px-3.5 py-2.5 rounded-xl bg-grafite-800 border border-grafite-700 text-white text-sm focus:outline-none focus:border-verde-500">
+                    <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                    <option value="Tarde (13h às 18h)">Tarde (13h às 18h)</option>
+                    <option value="Horário Comercial (Flexível)">Qualquer horário comercial</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Nome e Bairro -->
+              <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-4">
+                <div>
+                  <label for="client-name" class="block text-xs font-semibold text-zinc-300 mb-1.5">Seu nome *</label>
+                  <input type="text" id="client-name" required placeholder="Ex: Carlos Mendes" class="w-full px-3.5 py-2.5 rounded-xl bg-grafite-800 border border-grafite-700 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-verde-500" />
+                </div>
+                <div>
+                  <label for="client-neighborhood" class="block text-xs font-semibold text-zinc-300 mb-1.5">Bairro / Cidade *</label>
+                  <input type="text" id="client-neighborhood" required placeholder="Ex: Tatuapé - São Paulo" class="w-full px-3.5 py-2.5 rounded-xl bg-grafite-800 border border-grafite-700 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-verde-500" />
+                </div>
+              </div>
+
+              <!-- Descrição breve -->
+              <div>
+                <label for="client-notes" class="block text-xs font-semibold text-zinc-300 mb-1.5">O que precisa ser feito? (Opcional)</label>
+                <textarea id="client-notes" rows="2" placeholder="Ex: Instalar 2 luminárias, trocar resistência do chuveiro e pintar a parede da sala..." class="w-full px-3.5 py-2.5 rounded-xl bg-grafite-800 border border-grafite-700 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-verde-500"></textarea>
+              </div>
+
+              <!-- Botão Final WhatsApp -->
+              <div class="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                <button type="button" id="btn-back-bottom" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-grafite-700 text-zinc-300 hover:text-white text-sm font-semibold transition cursor-pointer">
+                  Voltar
+                </button>
+                <button type="submit" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-verde-500 hover:bg-verde-600 text-grafite-950 font-extrabold text-sm px-6 py-3.5 rounded-xl transition cursor-pointer shadow-lg shadow-verde-500/20">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  <span>Solicitar Agendamento no WhatsApp</span>
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE SERVIÇOS DETALHADOS -->
+  <section id="servicos" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-verde-600 font-bold text-xs uppercase tracking-wider">Especialidades</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-grafite-900 mt-1">Tudo o que seu imóvel precisa em um só lugar</h2>
+      <p class="text-zinc-600 text-sm sm:text-base mt-2">Evite contratar vários profissionais diferentes. Nossa equipe multidisciplinar resolve sua lista de pendências de ponta a ponta.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Item 1 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Instalações Elétricas</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Troca de disjuntores, instalação de chuveiros, tomadas 110v/220v, lustres, fitas de LED e revisão de quadro.</p>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="droplets" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Reparos Hidráulicos</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Conserto de vazamentos, troca de registros, sifões, torneiras gourmet, válvulas Hydra e limpeza de caixa d'água.</p>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="paint-roller" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Pintura & Acabamento</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Pintura interna e externa, aplicação de massa corrida, tratamento de umidade, textura e verniz em portas.</p>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="brick-wall" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Alvenaria & Pisos</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Assentamento de porcelanato, troca de pisos soltos, rejunte, pequenas paredes em drywall e reboco.</p>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="wrench" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Montagem & Fixação</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Montagem de móveis, instalação de suportes de TV, prateleiras, varões de cortina, persianas e quadros.</p>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="door-closed" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Portões & Serralheria</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Reparos em solda, troca de roldanas, ajuste de fechaduras, instalação de travas e manutenção em grades.</p>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="home" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Telhados & Calhas</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Substituição de telhas quebradas, vedação de rufos, desentupimento e impermeabilização de calhas.</p>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="bg-white p-6 rounded-2xl border border-zinc-200 hover:border-verde-500/60 hover:shadow-md transition">
+        <div class="w-11 h-11 rounded-xl bg-grafite-900 text-verde-500 flex items-center justify-center mb-4">
+          <i data-lucide="trees" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-bold text-grafite-900 text-lg">Jardinagem & Quintal</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Corte de grama, poda de arbustos e cercas-vivas, limpeza de áreas externas e lavagem com alta pressão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS / COMO FUNCIONA -->
+  <section id="diferenciais" class="bg-grafite-900 text-white py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-verde-500 font-bold text-xs uppercase tracking-wider">Padrão Reformas Residencial</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Sem dor de cabeça com obra ou prestador atrasado</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed">
+            Sabemos que abrir a porta de casa exige confiança. Por isso trabalhamos com equipe identificada, proteção completa de móveis e pisos antes de iniciar qualquer serviço e orçamento fechado antes de começar.
+          </p>
+
+          <div class="space-y-4 mt-8">
+            <div class="flex items-start gap-3.5">
+              <div class="w-6 h-6 rounded-full bg-verde-500/20 text-verde-500 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm sm:text-base">Orçamento Detalhado e Transparente</h4>
+                <p class="text-xs sm:text-sm text-zinc-400">Você sabe exatamente o valor da mão de obra e a lista de materiais antes da execução.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-6 h-6 rounded-full bg-verde-500/20 text-verde-500 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm sm:text-base">Proteção de Mobiliário e Piso</h4>
+                <p class="text-xs sm:text-sm text-zinc-400">Utilizamos lonas e papelão ondulado para evitar poeira e respingos nos seus bens.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-6 h-6 rounded-full bg-verde-500/20 text-verde-500 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm sm:text-base">Pagamento Facilitado</h4>
+                <p class="text-xs sm:text-sm text-zinc-400">Aceitamos Pix, transferência e parcelamento no cartão de crédito para reformas maiores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card de Passos -->
+        <div class="bg-grafite-800 border border-grafite-700 rounded-2xl p-6 sm:p-8 space-y-6">
+          <h3 class="font-bold text-lg text-white">Como funciona o atendimento:</h3>
+          
+          <div class="flex gap-4">
+            <span class="w-8 h-8 rounded-lg bg-verde-500 text-grafite-950 font-extrabold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h4 class="font-bold text-sm">Seleção no site</h4>
+              <p class="text-xs text-zinc-400 mt-1">Você marca os serviços necessários e escolhe a melhor data no formulário acima.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <span class="w-8 h-8 rounded-lg bg-verde-500 text-grafite-950 font-extrabold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h4 class="font-bold text-sm">Confirmação rápida no WhatsApp</h4>
+              <p class="text-xs text-zinc-400 mt-1">Nossa equipe confirma o horário e, se for um reparo simples, já adianta uma estimativa de valor.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <span class="w-8 h-8 rounded-lg bg-verde-500 text-grafite-950 font-extrabold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h4 class="font-bold text-sm">Execução com garantia</h4>
+              <p class="text-xs text-zinc-400 mt-1">Realizamos o serviço no prazo combinado, deixamos tudo limpo e entregamos o termo de garantia.</p>
+            </div>
+          </div>
+
+          <a href="#form-card" class="block w-full text-center bg-verde-600 hover:bg-verde-500 text-white font-bold py-3 rounded-xl text-sm transition">
+            Fazer meu pré-agendamento agora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA DE OBRAS REALIZADAS -->
+  <section id="obras" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-verde-600 font-bold text-xs uppercase tracking-wider">Portfólio</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-grafite-900 mt-1">Serviços e reformas recentes</h2>
+      </div>
+      <a href="#form-card" class="text-sm font-bold text-verde-600 hover:text-verde-700 inline-flex items-center gap-1">
+        Solicitar orçamento para meu imóvel <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Projeto 1 -->
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 shadow-sm">
+        <div class="h-52 overflow-hidden bg-zinc-200 relative">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Reforma de banheiro e revestimento" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute top-3 left-3 bg-grafite-900/90 text-verde-500 text-xs font-bold px-2.5 py-1 rounded-md">Alvenaria & Hidráulica</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-grafite-900">Revitalização de Banheiro</h3>
+          <p class="text-xs text-zinc-600 mt-1.5">Troca completa de revestimento, instalação de nicho embutido, box e metais sanitários.</p>
+        </div>
+      </div>
+
+      <!-- Projeto 2 -->
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 shadow-sm">
+        <div class="h-52 overflow-hidden bg-zinc-200 relative">
+          <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80" alt="Pintura residencial e iluminação" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute top-3 left-3 bg-grafite-900/90 text-verde-500 text-xs font-bold px-2.5 py-1 rounded-md">Pintura & Elétrica</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-grafite-900">Pintura Interna e Projeto LED</h3>
+          <p class="text-xs text-zinc-600 mt-1.5">Emassamento, pintura acrílica fosca e instalação de trilhos eletrificados na sala de estar.</p>
+        </div>
+      </div>
+
+      <!-- Projeto 3 -->
+      <div class="group bg-white rounded-2xl overflow-hidden border border-zinc-200 shadow-sm">
+        <div class="h-52 overflow-hidden bg-zinc-200 relative">
+          <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=800&q=80" alt="Jardinagem e área externa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute top-3 left-3 bg-grafite-900/90 text-verde-500 text-xs font-bold px-2.5 py-1 rounded-md">Área Externa & Jardim</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-grafite-900">Manutenção de Quintal e Muro</h3>
+          <p class="text-xs text-zinc-600 mt-1.5">Poda ornamental, pintura de muro externo e revisão de iluminação de jardim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="bg-zinc-100 py-16 border-y border-zinc-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-grafite-900">Quem contratou, recomenda</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-zinc-200">
+          <div class="flex text-verde-500 mb-3">★★★★★</div>
+          <p class="text-sm text-zinc-700 italic">"Marquei pelo site para resolver 4 coisas que estavam pendentes há meses: trocar um disjuntor, instalar suporte de TV, arrumar uma torneira e pintar o corredor. Resolveram tudo no mesmo dia."</p>
+          <p class="text-xs font-bold text-grafite-900 mt-4">— Fernanda Oliveira, Mooca</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-zinc-200">
+          <div class="flex text-verde-500 mb-3">★★★★★</div>
+          <p class="text-sm text-zinc-700 italic">"Pontuais e muito organizados. Cobriram o sofá e o piso inteiro antes de lixar a parede. Quando foram embora, o apartamento estava limpo."</p>
+          <p class="text-xs font-bold text-grafite-900 mt-4">— Ricardo Almeida, Vila Mariana</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-zinc-200">
+          <div class="flex text-verde-500 mb-3">★★★★★</div>
+          <p class="text-sm text-zinc-700 italic">"Excelente atendimento desde o primeiro contato no WhatsApp. O orçamento veio bem explicado e não tivemos surpresas no final da reforma."</p>
+          <p class="text-xs font-bold text-grafite-900 mt-4">— Patrícia Souza, Santana</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (PERGUNTAS FREQUENTES) -->
+  <section id="faq" class="py-16 sm:py-20 max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <span class="text-verde-600 font-bold text-xs uppercase tracking-wider">Dúvidas Frequentes</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-grafite-900 mt-1">Perguntas comuns antes de agendar</h2>
+    </div>
+
+    <div class="space-y-3" id="faq-container">
+      <!-- Pergunta 1 -->
+      <div class="bg-white border border-zinc-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-grafite-900 cursor-pointer">
+          <span>A visita técnica tem algum custo?</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-500 transition-transform"></i>
+        </button>
+        <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">
+          Para pequenos reparos em que você nos envia fotos ou vídeos pelo WhatsApp, o orçamento é 100% gratuito. Para reformas maiores que exigem medição presencial, cobramos uma taxa simbólica de deslocamento que é integralmente abatida caso você feche o serviço conosco.
+        </div>
+      </div>
+
+      <!-- Pergunta 2 -->
+      <div class="bg-white border border-zinc-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-grafite-900 cursor-pointer">
+          <span>Vocês fornecem os materiais ou eu preciso comprar?</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-500 transition-transform"></i>
+        </button>
+        <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">
+          Você escolhe! Podemos enviar a lista exata de materiais para você comprar onde preferir, ou nossa equipe compra e leva tudo no dia do serviço apresentando a nota fiscal da loja.
+        </div>
+      </div>
+
+      <!-- Pergunta 3 -->
+      <div class="bg-white border border-zinc-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-grafite-900 cursor-pointer">
+          <span>Qual o prazo de garantia dos serviços?</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-500 transition-transform"></i>
+        </button>
+        <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">
+          Todos os serviços de manutenção e instalação contam com garantia legal de 90 dias sobre a mão de obra executada, com emissão de recibo ou nota fiscal.
+        </div>
+      </div>
+
+      <!-- Pergunta 4 -->
+      <div class="bg-white border border-zinc-200 rounded-xl overflow-hidden">
+        <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm sm:text-base text-grafite-900 cursor-pointer">
+          <span>Atendem apartamentos com regras de horário de condomínio?</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-500 transition-transform"></i>
+        </button>
+        <div class="faq-content hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">
+          Sim! Respeitamos rigorosamente a convenção do seu condomínio (geralmente segunda a sexta das 08h às 17h) e fornecemos todos os dados da equipe antecipadamente para liberação na portaria.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-grafite-950 text-zinc-400 py-12 pb-24 sm:pb-12 border-t border-grafite-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-verde-500 flex items-center justify-center text-grafite-950 font-extrabold">
+          <i data-lucide="hammer" class="w-4 h-4"></i>
+        </div>
+        <span class="text-lg font-extrabold text-white">Reformas <span class="text-verde-500">Residencial</span></span>
+      </div>
+
+      <p class="text-xs text-center md:text-left">
+        Atendimento em toda a região metropolitana • Segunda a Sábado, das 08h às 18h.
+      </p>
+
+      <div class="text-xs text-zinc-500">
+        © 2026 Reformas Residencial. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante esquerda: Assinatura Devaneio -->
+  <a href="../index.html" class="more-models-float devaneio-float-bg"
+     style="background: linear-gradient(135deg, #060b19 0%, #0d152d 100%); border: 1px solid rgba(0, 212, 255, 0.35); box-shadow: 0 4px 16px rgba(157, 43, 245, 0.25);"
+     aria-label="Criado por Devaneio - Ver portfólio">
+    <img src="../img/mark.png" alt="" width="26" height="26" aria-hidden="true">
+    <span class="devaneio-wordmark" style="font-weight: 700; letter-spacing: -0.02em;"><span class="devaneio-dev" style="color: #00d4ff; font-style: italic;">Dev</span><span class="devaneio-aneio" style="color: #f8fafc;">ane</span><span class="devaneio-i" style="color: #f8fafc; text-shadow: 0 -1px 0 #9d2bf5;">i</span><span class="devaneio-o" style="color: #f8fafc;">o</span></span>
+  </a>
+
+  <!-- BOTÃO FLUTUANTE DIREITA: WHATSAPP -->
+  <a href="#form-card" aria-label="Agendar pelo WhatsApp" class="fixed bottom-5 right-5 z-50 bg-verde-500 hover:bg-verde-600 text-grafite-950 p-3.5 rounded-full shadow-xl shadow-verde-500/30 hover:scale-105 transition flex items-center gap-2 font-bold text-sm">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="hidden sm:inline pr-1">Orçamento Rápido</span>
+  </a>
+
+  <!-- SCRIPT DE INTERATIVIDADE, MENU MOBILE E WHATSAPP -->
+  <script>
+    // ==========================================
+    // CONFIGURAÇÃO DO CLIENTE (EDITE AQUI)
+    // ==========================================
+    const CONFIG = {
+      whatsappNumber: "5511999999999", // DDI + DDD + Número (somente números)
+      companyName: "Reformas Residencial"
+    };
+
+    // Inicializa os ícones Lucide
+    lucide.createIcons();
+
+    // ==========================================
+    // MENU HAMBÚRGUER MOBILE (DIREITA -> ESQUERDA)
+    // ==========================================
+    const mobileOpenBtn = document.getElementById('mobile-menu-open');
+    const mobileCloseBtn = document.getElementById('mobile-menu-close');
+    const mobileDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileOverlay = document.getElementById('mobile-menu-overlay');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileMenu() {
+      mobileDrawer.classList.remove('translate-x-full');
+      mobileDrawer.setAttribute('aria-hidden', 'false');
+      mobileOpenBtn.setAttribute('aria-expanded', 'true');
+      mobileOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('translate-x-full');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      mobileOpenBtn.setAttribute('aria-expanded', 'false');
+      mobileOverlay.classList.add('opacity-0', 'pointer-events-none');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    mobileOpenBtn.addEventListener('click', openMobileMenu);
+    mobileCloseBtn.addEventListener('click', closeMobileMenu);
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.classList.contains('translate-x-full')) {
+        closeMobileMenu();
+      }
+    });
+
+    // ==========================================
+    // LÓGICA DE SELEÇÃO MÚLTIPLA DE SERVIÇOS
+    // ==========================================
+    const selectedServices = new Set();
+    const serviceCards = document.querySelectorAll('.service-card');
+    const selectedCounter = document.getElementById('selected-counter');
+    const step1Error = document.getElementById('step1-error');
+
+    serviceCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const serviceName = card.dataset.service;
+        
+        if (selectedServices.has(serviceName)) {
+          selectedServices.delete(serviceName);
+          card.classList.remove('selected');
+        } else {
+          selectedServices.add(serviceName);
+          card.classList.add('selected');
+        }
+
+        updateCounter();
+        if (selectedServices.size > 0) {
+          step1Error.classList.add('hidden');
+        }
+      });
+    });
+
+    function updateCounter() {
+      const count = selectedServices.size;
+      if (count === 0) {
+        selectedCounter.textContent = "Nenhum serviço selecionado";
+        selectedCounter.classList.remove('text-verde-500', 'font-semibold');
+      } else if (count === 1) {
+        selectedCounter.textContent = "1 serviço selecionado";
+        selectedCounter.classList.add('text-verde-500', 'font-semibold');
+      } else {
+        selectedCounter.textContent = `${count} serviços selecionados`;
+        selectedCounter.classList.add('text-verde-500', 'font-semibold');
+      }
+    }
+
+    // ==========================================
+    // NAVEGAÇÃO ENTRE ETAPAS DO FORMULÁRIO
+    // ==========================================
+    const step1 = document.getElementById('step-1');
+    const step2 = document.getElementById('step-2');
+    const formTitle = document.getElementById('form-title');
+    const formSubtitle = document.getElementById('form-subtitle');
+    const badge1 = document.getElementById('step-badge-1');
+    const badge2 = document.getElementById('step-badge-2');
+    const selectedTags = document.getElementById('selected-tags');
+
+    document.getElementById('btn-to-step-2').addEventListener('click', () => {
+      if (selectedServices.size === 0) {
+        step1Error.classList.remove('hidden');
+        return;
+      }
+
+      // Renderiza tags dos serviços escolhidos na Etapa 2
+      selectedTags.innerHTML = '';
+      selectedServices.forEach(srv => {
+        const tag = document.createElement('span');
+        tag.className = 'px-2 py-0.5 rounded bg-verde-500/20 text-verde-500 font-semibold text-[11px]';
+        tag.textContent = srv;
+        selectedTags.appendChild(tag);
+      });
+
+      // Alterna visualização
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      formTitle.textContent = "Escolha a data e seus dados";
+      formSubtitle.textContent = "Enviaremos os detalhes diretamente para nossa agenda no WhatsApp.";
+      
+      badge1.className = "px-2.5 py-1 rounded-md bg-grafite-800 text-zinc-400";
+      badge2.className = "px-2.5 py-1 rounded-md bg-verde-500 text-grafite-950";
+    });
+
+    function backToStep1() {
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+      formTitle.textContent = "Como podemos te ajudar ?";
+      formSubtitle.textContent = "Toque nas opções abaixo para selecionar um ou mais serviço.";
+      
+      badge1.className = "px-2.5 py-1 rounded-md bg-verde-500 text-grafite-950";
+      badge2.className = "px-2.5 py-1 rounded-md bg-grafite-800 text-zinc-400";
+    }
+
+    document.getElementById('btn-back-step-1').addEventListener('click', backToStep1);
+    document.getElementById('btn-back-bottom').addEventListener('click', backToStep1);
+
+    // ==========================================
+    // CALENDÁRIO: BLOQUEAR DATAS PASSADAS
+    // ==========================================
+    const dateInput = document.getElementById('visit-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+    dateInput.value = today;
+
+    // ==========================================
+    // ENVIO PARA WHATSAPP
+    // ==========================================
+    step2.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const rawDate = dateInput.value; // YYYY-MM-DD
+      const [year, month, day] = rawDate.split('-');
+      const formattedDate = `${day}/${month}/${year}`;
+
+      const period = document.getElementById('visit-period').value;
+      const name = document.getElementById('client-name').value.trim();
+      const neighborhood = document.getElementById('client-neighborhood').value.trim();
+      const notes = document.getElementById('client-notes').value.trim();
+      const servicesList = Array.from(selectedServices).join(', ');
+
+      let message = `Olá, equipe *${CONFIG.companyName}*! Gostaria de solicitar um pré-agendamento pelo site:\n\n`;
+      message += `*Serviços:* ${servicesList}\n`;
+      message += `*Data preferida:* ${formattedDate}\n`;
+      message += `*Período:* ${period}\n`;
+      message += `*Nome:* ${name}\n`;
+      message += `*Local:* ${neighborhood}\n`;
+      if (notes) {
+        message += `*Detalhes:* ${notes}\n`;
+      }
+
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMessage}`;
+      
+      window.open(whatsappUrl, '_blank');
+    });
+
+    // ==========================================
+    // ACORDEÃO DO FAQ
+    // ==========================================
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('svg');
+        
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+  </script>
+</body>
+</html>
