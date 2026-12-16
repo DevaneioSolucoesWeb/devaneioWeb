@@ -28,7 +28,7 @@
   if (grid) {
     grid.innerHTML = templates.map(function (t) {
       return (
-        '<a class="tpl-card reveal" href="' + REF_SITE + t.slug + '.html" target="_blank" rel="noopener">' +
+        '<a class="tpl-card reveal" href="' + REF_SITE + t.slug + '.html">' +
           '<img src="img/covers/' + t.id + '/capa.webp" alt="Modelo de site para ' + t.name + '" loading="lazy" width="900" height="1200">' +
           '<div class="tpl-body">' +
             '<h3>' + t.name + '</h3>' +
