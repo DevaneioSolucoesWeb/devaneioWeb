@@ -1,11 +1,8 @@
-/* ==========================================================================
-   DEVaneio — interações do site
-   ========================================================================== */
 (function () {
   "use strict";
 
   var WHATSAPP_MAIN = "5511940646240";
-  var REF_SITE = "https://emersonandradeperfil.github.io/templates/templates/";
+  var REF_SITE = "templates/";
 
   function waLink(number, text) {
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
@@ -16,7 +13,7 @@
     { id: "odonto", slug: "odonto", name: "Odontologia", desc: "Tratamentos, fotos e vídeos da clínica, Google Maps e pré-agendamento pelo WhatsApp." },
     { id: "psicologia", slug: "psicologia", name: "Psicologia", desc: "Abordagem terapêutica, atendimento online ou presencial e agendamento direto." },
     { id: "petshop", slug: "petshop", name: "Pet Shop & Veterinária", desc: "Consultas, banho, tosa e produtos, com avaliações de tutores e Google Maps." },
-    { id: "podologia", slug: "podologia", name: "Podologia", desc: "Tratamentos, espaço e equipamentos, avaliações e agendamento pelo WhatsApp." },
+    { id: "podologia", slug: "podologa", name: "Podologia", desc: "Tratamentos, espaço e equipamentos, avaliações e agendamento pelo WhatsApp." },
     { id: "manicure", slug: "manicure", name: "Manicure", desc: "Portfólio com fotos e vídeos, tabela de serviços e agendamento rápido." },
     { id: "pedicure", slug: "pedicure", name: "Pedicure", desc: "Esmaltação e spa dos pés com fotos dos resultados e mapa de localização." },
     { id: "designunha", slug: "designunha", name: "Design de Unhas", desc: "Alongamento e manutenção com fotos em detalhe e avaliações de clientes." },
