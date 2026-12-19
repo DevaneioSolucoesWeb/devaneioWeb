@@ -1269,7 +1269,7 @@ body.high-contrast .back-to-top {
 }
 @media (max-width: 640px) {
   .back-to-top {
-    right: 18px;
+    left: 14px;
     bottom: 88px;
     width: 46px;
     height: 46px;
