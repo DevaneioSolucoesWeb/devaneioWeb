@@ -1223,8 +1223,8 @@ body.fab-open .backdrop { z-index: 150; }
   left: 22px;
   bottom: 94px;
   z-index: 190;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
   background: rgba(13, 10, 43, 0.92);
@@ -1267,11 +1267,11 @@ body.high-contrast .back-to-top {
   color: #ffff00;
   border-color: #ffff00;
 }
-@media (max-width: 640px) {
+/* @media (max-width: 640px) {
   .back-to-top {
     left: 18px;
     bottom: 88px;
     width: 46px;
     height: 46px;
   }
-}
+} */
