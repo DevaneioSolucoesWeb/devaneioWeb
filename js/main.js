@@ -118,19 +118,59 @@
   });
 
   /* ---------- Destaque do link ativo ao rolar ---------- */
-  var sections = document.querySelectorAll("main section[id]");
   var navLinks = document.querySelectorAll(".nav a:not(.nav-cta), .mobile-menu a");
-  if ("IntersectionObserver" in window && navLinks.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          navLinks.forEach(function (l) {
-            l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id);
-          });
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { spy.observe(s); });
+  var spyTargets = Array.prototype.slice.call(navLinks).map(function (l) {
+    var href = l.getAttribute("href") || "";
+    if (href.charAt(0) !== "#" || href.length < 2) return null;
+    var el = document.getElementById(href.slice(1));
+    return el ? { id: href.slice(1), el: el } : null;
+  }).filter(Boolean);
+
+  // Remove duplicatas (desktop + mobile)
+  var seenIds = {};
+  spyTargets = spyTargets.filter(function (item) {
+    if (seenIds[item.id]) return false;
+    seenIds[item.id] = true;
+    return true;
+  });
+
+  function updateActiveNav() {
+    if (!spyTargets.length) return;
+    var headerEl = document.querySelector(".site-header");
+    var offset = (headerEl ? headerEl.offsetHeight : 76) + 90;
+    var scrollPos = window.scrollY + offset;
+    var currentId = spyTargets[0].id;
+
+    for (var i = 0; i < spyTargets.length; i++) {
+      var top = spyTargets[i].el.getBoundingClientRect().top + window.scrollY;
+      if (top <= scrollPos) {
+        currentId = spyTargets[i].id;
+      }
+    }
+
+    // Se chegou ao final da página, ativa o último item (Orçamento)
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+      currentId = spyTargets[spyTargets.length - 1].id;
+    }
+
+    navLinks.forEach(function (l) {
+      l.classList.toggle("active", l.getAttribute("href") === "#" + currentId);
+    });
+  }
+
+  if (navLinks.length && spyTargets.length) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        window.requestAnimationFrame(function () {
+          updateActiveNav();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+    updateActiveNav();
   }
 
   /* ---------- Revelar ao rolar ---------- */
@@ -212,6 +252,20 @@
         }
         applyScale();
       });
+    });
+  }
+
+
+  /* ---------- Botão flutuante: voltar ao topo ---------- */
+  var backToTop = document.getElementById("backToTop");
+  if (backToTop) {
+    function toggleBackToTop() {
+      backToTop.classList.toggle("show", window.scrollY > 360);
+    }
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
