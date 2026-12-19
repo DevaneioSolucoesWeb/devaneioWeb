@@ -1220,7 +1220,7 @@ body.fab-open .backdrop { z-index: 150; }
 /* ===================== VOLTAR AO TOPO ===================== */
 .back-to-top {
   position: fixed;
-  left: 25px;
+  left: 22px;
   bottom: 94px;
   z-index: 190;
   width: 48px;
