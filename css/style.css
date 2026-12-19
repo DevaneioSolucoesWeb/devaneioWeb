@@ -793,7 +793,7 @@ h2 {
 }
 .a11y-toggle svg { width: 24px; height: 24px; }
 .a11y-panel {
-  width: 220px;
+  width: 185px;
   padding: 14px;
   border-radius: 18px;
   background: rgba(13, 10, 43, 0.96);
@@ -802,6 +802,9 @@ h2 {
   box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.9);
   display: none;
   flex-direction: column; gap: 8px;
+  
+  margin: 0px 0px -60px 55px;
+  
 }
 .a11y.open .a11y-panel { display: flex; }
 .a11y-panel h4 { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
