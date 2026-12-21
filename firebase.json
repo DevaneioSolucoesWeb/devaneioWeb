@@ -6,7 +6,9 @@
       "**/.*",
       "**/node_modules/**",
       "README.md",
-      "index.txt"
+      "index.txt",
+      "ajuste.txt",
+      "ajuste_2.txt"
     ],
     "redirects": [
       {
@@ -25,7 +27,7 @@
           },
           {
             "key": "Cache-Control",
-            "value": "public, max-age=3600"
+            "value": "no-cache, must-revalidate"
           }
         ]
       },
