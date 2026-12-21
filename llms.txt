@@ -1,15 +1,35 @@
 # Devaneio Soluções Web
 
-> Agência especializada na criação de sites profissionais, lojas online, sistemas web sob medida e gestão de redes sociais em São Paulo e em todo o Brasil.
+> Agência especializada na criação de sites profissionais, lojas online, e-mail corporativo, sistemas web sob medida e gestão de redes sociais na Penha de França, São Paulo - SP, com atendimento online para todo o Brasil.
 
 ## Serviços e Preços
-- Criação de Sites Profissionais: A partir de R$ 350,00 (pagamento único, sem mensalidades, entrega em até 3 dias úteis, design responsivo, SSL grátis e integração com WhatsApp).
-- Lojas Online (E-commerce): Desenvolvimento de lojas virtuais completas com catálogo, frete e pagamentos via Pix e cartão.
-- Sistemas Web Sob Medida: Painéis administrativos, agendamentos e automações personalizadas.
-- Gestão de Redes Sociais: Criação de perfis e publicações diárias no Instagram, Facebook, LinkedIn e TikTok (setup a partir de R$ 150,00).
+- Criação de Sites Profissionais: A partir de R$ 350,00 (hospedagem e domínio inclusos, sem mensalidade; renovação anual a partir de R$ 150,00; entrega em 3 a 5 dias úteis).
+- Site Profissional 2: R$ 450,00 (até 4 páginas e SEO).
+- Combos de Presença: Combo Presença (R$ 540,00, 1 e-mail) e Combo Presença Completa (R$ 640,00, até 5 e-mails).
+- E-mail Profissional: A partir de R$ 100,00 (1 conta: R$ 100,00; até 5 contas: R$ 200,00).
+- Lojas Online (E-commerce): A partir de R$ 1.350,00 (catálogo, carrinho, pagamentos e frete).
+- Sistemas Web Sob Medida: Sistema Web (R$ 740,00) e Sistema Web 2 (a partir de R$ 1.450,00).
+- Gestão de Redes Sociais: Social Starter (setup a partir de R$ 150,00), Social Pro (R$ 227,00/mês) e Social Premium (R$ 327,00/mês).
+- Adicionais e Manutenção: Logo (R$ 39,90), Página Adicional (R$ 50,00), Edição de Vídeo (R$ 150,00), Manutenção Avulsa (R$ 50,00 conteúdo / R$ 100,00 estrutura) e planos mensais (R$ 100,00 ou R$ 200,00/mês).
+
+## Templates por Segmento
+- Cabeleireiro: https://devaneio.web.app/templates/cabelereiro.html
+- Design de Unhas: https://devaneio.web.app/templates/designunha.html
+- Manicure: https://devaneio.web.app/templates/manicure.html
+- Mecânico: https://devaneio.web.app/templates/mecanico.html
+- Odontologia: https://devaneio.web.app/templates/odonto.html
+- Pedicure: https://devaneio.web.app/templates/pedicure.html
+- Pet Shop: https://devaneio.web.app/templates/petshop.html
+- Podóloga: https://devaneio.web.app/templates/podologa.html
+- Psicologia: https://devaneio.web.app/templates/psicologia.html
+- Reformas: https://devaneio.web.app/templates/reformas.html
+- Sobrancelha: https://devaneio.web.app/templates/sobrancelha.html
+- Trancista: https://devaneio.web.app/templates/trancista.html
 
 ## Contato Oficial
 - Site: https://devaneio.web.app/
-- WhatsApp: https://wa.me/5511940646240
+- WhatsApp Principal (Emerson): https://wa.me/5511940646240
+- WhatsApp Comercial (Felipe): https://wa.me/5511968481012
+- Instagram: https://www.instagram.com/devaneiosolucoesweb/
 - E-mail: devaneiosolucoesweb@gmail.com
-- Localização: Penha, Zona Leste, São Paulo - SP (Atendimento online para todo o Brasil)
+- Localização: Rua Mapu, Penha de França, São Paulo - SP (atendimento online para todo o Brasil)
